@@ -1,0 +1,112 @@
+{
+  "en": {
+    "language": "English",
+    "route": "",
+    "directory": "en",
+    "copy": [
+      "Vendor Onboarding Copilot",
+      "Fictional supplier-onboarding checklist",
+      "This administrative example is for reading only. It does not collect records, screen suppliers, verify qualifications, approve a partner or send anything.",
+      "Fictional example: coverage confirmed, qualification pending",
+      "A field-services partner confirms it covers the requested city. The evidence for the required skill is still missing. Record coverage as confirmed, keep qualification pending and do not reserve or dispatch anyone.",
+      "Record the confirmed coverage separately from the unverified skill.",
+      "Assign an internal reviewer to verify the required evidence in the approved system and record the next update.",
+      "Keep the partner pending until a reviewer records the decision. This checklist does not authorize booking or dispatch.",
+      "Review field-service evidence before a visit",
+      "Back to the app directory",
+      "Languages",
+      "Request a demo by email",
+      "Original product overview (English)",
+      "App Network",
+      "Home"
+    ]
+  },
+  "pt-BR": {
+    "language": "Português (Brasil)",
+    "route": "pt-br",
+    "directory": "pt",
+    "copy": [
+      "Revisão de cadastro de fornecedores",
+      "Checklist fictício para cadastro de fornecedor",
+      "Este exemplo administrativo é apenas para consulta. Não coleta documentos, faz triagem de fornecedores, verifica qualificações, aprova parceiros ou envia informações.",
+      "Exemplo fictício: cobertura confirmada, qualificação pendente",
+      "Um parceiro de serviços de campo confirma que atende a cidade solicitada. Ainda falta a evidência da competência exigida. Registre a cobertura como confirmada, mantenha a qualificação pendente e não reserve nem mobilize ninguém.",
+      "Registre a cobertura confirmada separadamente da competência que ainda precisa ser verificada.",
+      "Designe uma pessoa da equipe interna para verificar a evidência exigida no sistema aprovado e registrar a próxima atualização.",
+      "Mantenha o parceiro pendente até que a pessoa responsável registre a decisão. Este checklist não autoriza reserva nem mobilização.",
+      "Revisar as evidências antes da visita técnica",
+      "Voltar ao diretório de apps",
+      "Idiomas",
+      "Solicitar demonstração por e-mail",
+      "Apresentação original do produto (em inglês)",
+      "Rede de apps",
+      "Início"
+    ]
+  },
+  "es": {
+    "language": "Español",
+    "route": "es",
+    "directory": "es",
+    "copy": [
+      "Revisión del alta de proveedores",
+      "Lista ficticia para el alta de un proveedor",
+      "Este ejemplo administrativo es solo de consulta. No recopila documentos, evalúa proveedores, verifica cualificaciones, aprueba socios ni envía información.",
+      "Ejemplo ficticio: cobertura confirmada, cualificación pendiente",
+      "Un proveedor de servicios de campo confirma que cubre la ciudad solicitada. Todavía falta la evidencia de la competencia exigida. Registra la cobertura como confirmada, deja pendiente la cualificación y no reserves ni movilices a nadie.",
+      "Registra la cobertura confirmada por separado de la competencia que queda por verificar.",
+      "Asigna a una persona del equipo interno para comprobar la evidencia exigida en el sistema autorizado y anotar la próxima actualización.",
+      "Mantén al proveedor en estado pendiente hasta que la persona responsable registre su decisión. Esta lista no autoriza reservas ni movilizaciones.",
+      "Revisar las evidencias antes de la visita técnica",
+      "Volver al directorio de apps",
+      "Idiomas",
+      "Solicitar una demostración por correo",
+      "Presentación original del producto (en inglés)",
+      "Red de apps",
+      "Inicio"
+    ]
+  },
+  "fr": {
+    "language": "Français",
+    "route": "fr",
+    "directory": "fr",
+    "copy": [
+      "Revue de l’intégration fournisseur",
+      "Liste de contrôle fictive pour intégrer un fournisseur",
+      "Cet exemple administratif est consultatif. Il ne collecte aucun document, ne procède à aucun contrôle fournisseur, ne valide aucune qualification, n’approuve aucun partenaire et ne transmet aucune information.",
+      "Exemple fictif : zone couverte, qualification en attente",
+      "Un prestataire d’interventions confirme qu’il dessert la ville demandée. Le justificatif de la compétence exigée manque encore. Consignez la couverture comme confirmée, laissez la qualification en attente et ne réservez ni ne mobilisez personne.",
+      "Consignez la couverture confirmée séparément de la compétence qui reste à vérifier.",
+      "Désignez une personne en interne pour vérifier le justificatif exigé dans le système agréé et consigner la prochaine mise à jour.",
+      "Maintenez le fournisseur en attente jusqu’à ce que la personne responsable consigne sa décision. Cette liste n’autorise aucune réservation ni mobilisation.",
+      "Vérifier les justificatifs avant l’intervention",
+      "Revenir à l’annuaire d’applications",
+      "Langues",
+      "Demander une démonstration par e-mail",
+      "Présentation d’origine du produit (en anglais)",
+      "Réseau d’applications",
+      "Accueil"
+    ]
+  },
+  "de": {
+    "language": "Deutsch",
+    "route": "de",
+    "directory": "de",
+    "copy": [
+      "Prüfung der Lieferantenaufnahme",
+      "Fiktive Checkliste zur Lieferantenaufnahme",
+      "Dieses Verwaltungsbeispiel dient nur zur Ansicht. Es sammelt keine Unterlagen, prüft keine Lieferanten oder Qualifikationen, gibt keine Partner frei und versendet keine Informationen.",
+      "Fiktives Beispiel: Einsatzgebiet bestätigt, Qualifikation offen",
+      "Ein Vor-Ort-Dienstleister bestätigt, dass er die angefragte Stadt abdeckt. Der Nachweis für die erforderliche Qualifikation fehlt noch. Erfassen Sie die bestätigte Abdeckung, lassen Sie die Qualifikation offen und buchen oder entsenden Sie niemanden.",
+      "Erfassen Sie die bestätigte Abdeckung getrennt von der noch nicht geprüften Qualifikation.",
+      "Benennen Sie eine interne Person, die den erforderlichen Nachweis im freigegebenen System prüft und die nächste Statusmeldung dokumentiert.",
+      "Lassen Sie den Vorgang offen, bis die zuständige Person die Entscheidung dokumentiert. Diese Checkliste genehmigt weder eine Buchung noch eine Entsendung.",
+      "Nachweise vor dem Vor-Ort-Einsatz prüfen",
+      "Zurück zum App-Verzeichnis",
+      "Sprachen",
+      "Demo per E-Mail anfragen",
+      "Ursprüngliche Produktübersicht (auf Englisch)",
+      "App-Netzwerk",
+      "Startseite"
+    ]
+  }
+}
