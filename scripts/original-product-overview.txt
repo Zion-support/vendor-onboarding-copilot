@@ -1,0 +1,27 @@
+<p class="lead">Streamline vendor onboarding end-to-end: document collection, W-9/W-8 validation, compliance checks, sanctions screening, and approval routing — cut onboarding from weeks to days.</p><section class="card">
+<h2>Key Capabilities</h2>
+<ul class="grid">
+<li>Document collection portal</li>
+<li>Compliance & sanctions screening</li>
+<li>Bank-detail verification</li>
+<li>Approval workflow routing</li>
+<li>Renewal & expiring-doc alerts</li>
+</ul>
+</section>
+<section class="card">
+<h2>Part of the Zion Tech Group App Network</h2>
+<p>Vendor Onboarding Copilot works alongside 800+ AI-powered business applications. Explore related apps:</p>
+<ul class="grid">
+<li><a href="https://ziontechgroup.com/vendor-risk-scorecard/">Vendor Risk Scorecard</a></li>
+<li><a href="https://ziontechgroup.com/vendor-dpa-checker/">Vendor DPA Checker</a></li>
+<li><a href="https://ziontechgroup.com/vendor-questionnaire-autopilot/">Vendor Questionnaire Autopilot</a></li>
+<li><a href="https://ziontechgroup.com/supplier-risk-radar/">Supplier Risk Radar</a></li>
+<li><a href="https://ziontechgroup.com/ai-procurement-copilot/">AI Procurement Copilot</a></li>
+<li><a href="https://ziontechgroup.com/vendor-matrix-compare/">Vendor Matrix Compare</a></li>
+</ul>
+<p>Browse the full catalog: <a href="https://zion-support.github.io/zion-app-network/">Zion App Network Hub</a> · <a href="https://github.com/Zion-support/zion-app-network">GitHub Directory</a> · <a href="https://github.com/Zion-support/vendor-onboarding-copilot">Source Repository</a></p>
+</section>
+<section class="card">
+<h2>Work With Zion Tech Group</h2>
+<p>We deploy, customize, and integrate every app in the network for enterprise teams — including managed IT, AI services, and global field services. Contact <a href="mailto:commercial@ziontechgroup.com">commercial@ziontechgroup.com</a> or visit <a href="https://ziontechgroup.com/">ziontechgroup.com</a>.</p>
+</section>
