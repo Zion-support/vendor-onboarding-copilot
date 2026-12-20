@@ -16,6 +16,8 @@ async function check(files, chromium, launchOptions = {}) {
       const guide = origin + '/zion-app-network/app-network-operations-evidence-checklist-2026' + (suffix && '-' + suffix) + '.html#before-work';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const scope = origin + '/ai-procurement-copilot/' + (suffix ? filename(suffix) : '') + '#scope-example';
+      const onboarding = href(suffix) + '#onboarding-example';
+      const hub = origin + '/zion-app-network/home-' + dir + '.html';
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
         if (u.origin !== origin) return route.abort();
@@ -24,7 +26,10 @@ async function check(files, chromium, launchOptions = {}) {
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
         }
         if (u.href === scope.split('#')[0]) {
-          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="scope-example" tabindex="-1">Procurement scope fixture</h1></main></html>'});
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="scope-example" tabindex="-1">Procurement scope fixture</h1><a href="'+directory+'">Directory fixture</a><a id="supplier-qualification" href="'+onboarding+'">Supplier qualification fixture</a></main></html>'});
+        }
+        if (u.href === hub) {
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+hub+'"></head><main><h1>App Network landing fixture</h1></main></html>'});
         }
         if (u.href === guide.split('#')[0] || u.href === directory) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Reference fixture</h1></main></html>'});
@@ -86,6 +91,26 @@ async function check(files, chromium, launchOptions = {}) {
       await page.locator('nav a[hreflang="'+nextLang+'"]').press('Enter');
       await page.waitForURL(href(nextSuffix));
       assert.equal(await page.locator('html').getAttribute('lang'),nextLang);
+      await page.goto(scope);
+      await page.waitForFunction(() => document.activeElement?.id === 'scope-example');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),directory);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('#supplier-qualification:focus').getAttribute('href'),onboarding);
+      await Promise.all([page.waitForURL(onboarding),page.keyboard.press('Enter')]);
+      await page.waitForFunction(() => document.activeElement?.id === 'onboarding-example');
+      const breadcrumb = page.locator('header p a').nth(1);
+      assert.equal(await breadcrumb.innerText(),locale.copy[13]);
+      assert.equal(await breadcrumb.getAttribute('href'),lang==='en'?'https://zion-support.github.io/zion-app-network/':hub);
+      assert.equal(await breadcrumb.getAttribute('hreflang'),lang==='en'?null:lang);
+      await page.locator('header p a').first().press('Tab');
+      assert.equal(await page.locator('header p a:focus').getAttribute('href'),await breadcrumb.getAttribute('href'));
+      if (lang!=='en') {
+        await Promise.all([page.waitForURL(hub),page.keyboard.press('Enter')]);
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),hub);
+      }
+      console.log(lang+' '+width+'px: procurement entry and App Network breadcrumb verified');
       console.log(lang+' '+width+'px: keyboard, language and links OK');
       await page.close();
     }
