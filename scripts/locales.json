@@ -1,6 +1,7 @@
 {
   "en": {
     "language": "English",
+    "scopeExample": "See how to compare offers when scope is unclear",
     "route": "",
     "directory": "en",
     "copy": [
@@ -23,6 +24,7 @@
   },
   "pt-BR": {
     "language": "Português (Brasil)",
+    "scopeExample": "Veja como comparar propostas quando o escopo não está claro",
     "route": "pt-br",
     "directory": "pt",
     "copy": [
@@ -45,6 +47,7 @@
   },
   "es": {
     "language": "Español",
+    "scopeExample": "Consulta cómo comparar ofertas cuando el alcance no está claro",
     "route": "es",
     "directory": "es",
     "copy": [
@@ -67,6 +70,7 @@
   },
   "fr": {
     "language": "Français",
+    "scopeExample": "Voyez comment comparer des offres lorsque le périmètre est incertain",
     "route": "fr",
     "directory": "fr",
     "copy": [
@@ -89,6 +93,7 @@
   },
   "de": {
     "language": "Deutsch",
+    "scopeExample": "Beispiel: Angebote bei unklarem Leistungsumfang vergleichen",
     "route": "de",
     "directory": "de",
     "copy": [
