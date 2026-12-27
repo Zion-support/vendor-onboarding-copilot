@@ -21,7 +21,8 @@
       "Original product overview (English)",
       "App Network",
       "Home"
-    ]
+    ],
+    "dispatchExample": "See why proximity does not prove technician qualification or authorize dispatch"
   },
   "pt-BR": {
     "language": "Português (Brasil)",
@@ -45,7 +46,8 @@
       "Apresentação original do produto (em inglês)",
       "Rede de apps",
       "Início"
-    ]
+    ],
+    "dispatchExample": "Veja por que a proximidade não comprova a qualificação do técnico nem autoriza a mobilização"
   },
   "es": {
     "language": "Español",
@@ -69,7 +71,8 @@
       "Presentación original del producto (en inglés)",
       "Red de apps",
       "Inicio"
-    ]
+    ],
+    "dispatchExample": "Consulta por qué la proximidad no demuestra la cualificación del técnico ni autoriza su movilización"
   },
   "fr": {
     "language": "Français",
@@ -93,7 +96,8 @@
       "Présentation d’origine du produit (en anglais)",
       "Réseau d’applications",
       "Accueil"
-    ]
+    ],
+    "dispatchExample": "Voyez pourquoi la proximité ne prouve pas la qualification du technicien et n’autorise pas son déplacement"
   },
   "de": {
     "language": "Deutsch",
@@ -117,6 +121,7 @@
       "Ursprüngliche Produktübersicht (auf Englisch)",
       "App-Netzwerk",
       "Startseite"
-    ]
+    ],
+    "dispatchExample": "Lesen Sie, warum Nähe keine Technikerqualifikation belegt und keine Entsendung genehmigt"
   }
 }

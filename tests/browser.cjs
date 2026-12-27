@@ -43,6 +43,19 @@ function checkDiscoveryStatic(files){
     console.log(lang+': native free Discovery CTA and unchanged email demo order OK');
   }
 }
+const dispatchLabels={"en":"See why proximity does not prove technician qualification or authorize dispatch","pt-BR":"Veja por que a proximidade não comprova a qualificação do técnico nem autoriza a mobilização","es":"Consulta por qué la proximidad no demuestra la cualificación del técnico ni autoriza su movilización","fr":"Voyez pourquoi la proximité ne prouve pas la qualification du technicien et n’autorise pas son déplacement","de":"Lesen Sie, warum Nähe keine Technikerqualifikation belegt und keine Entsendung genehmigt"};
+function checkDispatchStatic(files){
+ for(const [lang,{file}] of Object.entries(discoveryContracts)){
+  const html=files[file],route=lang==='en'?'':file;
+  const href='https://ziontechgroup.com/smart-dispatch-optimizer/'+route+'#dispatch-example';
+  const section=html.match(/<section aria-labelledby="onboarding-example"[\s\S]*?<\/section>/)[0];
+  const links=[...section.matchAll(/<a id="dispatch-qualification-link" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
+  assert.deepEqual(links.map(([,h,l,label])=>[h,l,label]),[[href,lang,dispatchLabels[lang]]],lang);
+  assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(x=>x[1]),['field-evidence','dispatch-qualification-link','directory-return','procurement-scope-example'],lang);
+  assert.equal((html.match(/id="dispatch-qualification-link"/g)||[]).length,1,lang);
+ }
+ console.log('Five native technician qualification and dispatch boundary contracts passed');
+}
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
   const origin = 'https://ziontechgroup.com';
@@ -56,6 +69,7 @@ async function check(files, chromium, launchOptions = {}) {
       const page = await browser.newPage({viewport:{width,height:768}});
       const guide = origin + '/zion-app-network/app-network-operations-evidence-checklist-2026' + (suffix && '-' + suffix) + '.html#before-work';
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
+      const dispatch=origin+'/smart-dispatch-optimizer/'+(suffix?filename(suffix):'')+'#dispatch-example';
       const scope = origin + '/ai-procurement-copilot/' + (suffix ? filename(suffix) : '') + '#scope-example';
       const onboarding = href(suffix) + '#onboarding-example';
       const discovery=discoveryContracts[lang];
@@ -69,6 +83,9 @@ async function check(files, chromium, launchOptions = {}) {
         }
         if (u.href === discovery.href.split('#')[0]) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u.href+'"></head><main><h1 id="dq">Discovery questionnaire fixture</h1></main></html>'});
+        }
+        if (u.href === dispatch.split('#')[0]) {
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u.href+'"></head><main><h2 id="dispatch-example" tabindex="-1">Qualification and dispatch authorization fixture</h2></main></html>'});
         }
         if (u.href === scope.split('#')[0]) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="scope-example" tabindex="-1">Procurement scope fixture</h1><a href="'+directory+'">Directory fixture</a><a id="supplier-qualification" href="'+onboarding+'">Supplier qualification fixture</a></main></html>'});
@@ -107,6 +124,11 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
       assert.equal(await page.locator(':focus').getAttribute('href'),guide);
       await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'dispatch-qualification-link');
+      assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator(':focus').getAttribute('href'),dispatch);
+      assert.equal(await page.locator(':focus').innerText(),dispatchLabels[lang]);
+      await page.keyboard.press('Tab');
       assert.equal(await page.locator(':focus').getAttribute('id'),'directory-return');
       assert.equal(await page.locator(':focus').getAttribute('hreflang'),lang);
       assert.equal(await page.locator(':focus').getAttribute('href'),directory);
@@ -119,7 +141,7 @@ async function check(files, chromium, launchOptions = {}) {
       await page.goto('about:blank');
       await page.goto(href(suffix) + '#onboarding-example');
       await page.waitForFunction(() => document.activeElement?.id === 'onboarding-example', undefined, {timeout:5000});
-      for (const id of ['field-evidence','directory-return','procurement-scope-example']) {
+      for (const id of ['field-evidence','dispatch-qualification-link','directory-return','procurement-scope-example']) {
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').getAttribute('id'),id);
       }
@@ -172,6 +194,17 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('#dq').count(),1);
       console.log(lang+' '+width+'px: native Tab/Enter free Discovery destination and anchor fixture OK');
       console.log(lang+' '+width+'px: keyboard, language and links OK');
+      await page.goto(onboarding);
+      await page.waitForFunction(() => document.activeElement?.id === 'onboarding-example');
+      for(const id of ['field-evidence','dispatch-qualification-link']){
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('id'),id);
+      }
+      await Promise.all([page.waitForURL(dispatch),page.keyboard.press('Enter')]);
+      await page.waitForFunction(() => document.activeElement?.id === 'dispatch-example');
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),dispatch.split('#')[0]);
+      console.log(lang+' '+width+'px: native technician qualification / dispatch boundary link and section focus passed');
       await page.close();
     }
   } finally {
@@ -181,6 +214,7 @@ async function check(files, chromium, launchOptions = {}) {
 const names = ['index.html','index-pt-br.html','index-es.html','index-fr.html','index-de.html'];
 const files = Object.fromEntries(names.map(name => [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')]));
 checkDiscoveryStatic(files);
+checkDispatchStatic(files);
 if(!process.argv.includes('--static-only')){
   const { chromium } = require('playwright');
   check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
