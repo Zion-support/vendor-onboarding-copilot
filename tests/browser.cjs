@@ -1,7 +1,48 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
 const copy=require('../scripts/locales.json');
+const assert=require('node:assert/strict');
+const discoveryContracts={
+  "en": {
+    "file": "index.html",
+    "href": "https://ziontechgroup.com/en/discovery/#dq",
+    "label": "Explore free online Discovery"
+  },
+  "pt-BR": {
+    "file": "index-pt-br.html",
+    "href": "https://ziontechgroup.com/discovery/#dq",
+    "label": "Explorar o Discovery gratuito on-line"
+  },
+  "es": {
+    "file": "index-es.html",
+    "href": "https://ziontechgroup.com/es/discovery/#dq",
+    "label": "Explorar el Discovery gratuito en línea"
+  },
+  "fr": {
+    "file": "index-fr.html",
+    "href": "https://ziontechgroup.com/fr/discovery/#dq",
+    "label": "Explorer le Discovery gratuit en ligne"
+  },
+  "de": {
+    "file": "index-de.html",
+    "href": "https://ziontechgroup.com/de/discovery/#dq",
+    "label": "Kostenloses Online-Discovery erkunden"
+  }
+};
+const demoHref='mailto:commercial@ziontechgroup.com?subject=Vendor%20Onboarding%20Copilot%20Demo%20Request';
+function checkDiscoveryStatic(files){
+  assert.deepEqual(Object.keys(discoveryContracts).sort(),Object.keys(copy).sort());
+  for(const [lang,{file,href,label}] of Object.entries(discoveryContracts)){
+    const header=files[file].match(/<header>[\s\S]*?<\/header>/)?.[0];
+    assert.ok(header,lang);
+    assert.equal((files[file].match(/\bid="free-discovery"/g)||[]).length,1,lang);
+    const anchors=[...header.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map(x=>x[0]);
+    assert.equal(anchors.length,9,lang);
+    assert.equal(anchors.at(-2),'<a class="btn" id="own-demo" href="'+demoHref+'">'+copy[lang].copy[11]+'</a>',lang);
+    assert.equal(anchors.at(-1),'<a id="free-discovery" href="'+href+'" hreflang="'+lang+'">'+label+'</a>',lang);
+    console.log(lang+': native free Discovery CTA and unchanged email demo order OK');
+  }
+}
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
   const origin = 'https://ziontechgroup.com';
@@ -17,6 +58,7 @@ async function check(files, chromium, launchOptions = {}) {
       const directory = origin + '/zion-app-network/directory-' + dir + '.html';
       const scope = origin + '/ai-procurement-copilot/' + (suffix ? filename(suffix) : '') + '#scope-example';
       const onboarding = href(suffix) + '#onboarding-example';
+      const discovery=discoveryContracts[lang];
       const hub = origin + '/zion-app-network/home-' + dir + '.html';
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
@@ -24,6 +66,9 @@ async function check(files, chromium, launchOptions = {}) {
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
+        }
+        if (u.href === discovery.href.split('#')[0]) {
+          return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u.href+'"></head><main><h1 id="dq">Discovery questionnaire fixture</h1></main></html>'});
         }
         if (u.href === scope.split('#')[0]) {
           return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="scope-example" tabindex="-1">Procurement scope fixture</h1><a href="'+directory+'">Directory fixture</a><a id="supplier-qualification" href="'+onboarding+'">Supplier qualification fixture</a></main></html>'});
@@ -111,6 +156,21 @@ async function check(files, chromium, launchOptions = {}) {
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),hub);
       }
       console.log(lang+' '+width+'px: procurement entry and App Network breadcrumb verified');
+      await page.goto(href(suffix));
+      const discoveryLink=page.locator('#free-discovery');
+      assert.equal(await discoveryLink.count(),1);
+      assert.equal(await discoveryLink.innerText(),discovery.label);
+      assert.equal(await discoveryLink.getAttribute('href'),discovery.href);
+      assert.equal(await discoveryLink.getAttribute('hreflang'),lang);
+      assert.equal(await page.locator('#own-demo').getAttribute('href'),demoHref);
+      assert.equal(await page.locator('#own-demo').innerText(),locale.copy[11]);
+      await page.locator('#own-demo').press('Tab');
+      assert.equal(await page.locator('#free-discovery:focus').count(),1);
+      await Promise.all([page.waitForURL(discovery.href),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),discovery.href.split('#')[0]);
+      assert.equal(await page.locator('#dq').count(),1);
+      console.log(lang+' '+width+'px: native Tab/Enter free Discovery destination and anchor fixture OK');
       console.log(lang+' '+width+'px: keyboard, language and links OK');
       await page.close();
     }
@@ -120,4 +180,8 @@ async function check(files, chromium, launchOptions = {}) {
 }
 const names = ['index.html','index-pt-br.html','index-es.html','index-fr.html','index-de.html'];
 const files = Object.fromEntries(names.map(name => [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')]));
-check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
+checkDiscoveryStatic(files);
+if(!process.argv.includes('--static-only')){
+  const { chromium } = require('playwright');
+  check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
+}

@@ -7,6 +7,7 @@ const site='https://ziontechgroup.com';
 const base=site+'/vendor-onboarding-copilot/';
 const network=site+'/zion-app-network/';
 const request='mailto:commercial@ziontechgroup.com?subject=Vendor%20Onboarding%20Copilot%20Demo%20Request';
+const discoveryPaths={en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
 const route=l=>l.route?'index-'+l.route+'.html':'';
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 for(const [lang,l] of Object.entries(data)){
@@ -16,10 +17,12 @@ for(const [lang,l] of Object.entries(data)){
  const seo=Object.entries(data).map(([k,v])=>'<link rel="alternate" hreflang="'+k+'" href="'+base+route(v)+'">');
  const choices=Object.entries(data).map(([k,v])=>'<a hreflang="'+k+'" lang="'+k+'" href="./'+route(v)+'"'+(k===lang?' aria-current="page"':'')+'>'+esc(v.language)+'</a>');
  const guide=network+'app-network-operations-evidence-checklist-2026'+(l.route?'-'+l.route:'')+'.html#before-work';
+ if(!Object.hasOwn(discoveryPaths,lang))throw Error('Missing Discovery route for '+lang);
+ const discovery=site+discoveryPaths[lang]+'#dq';
  const scopeExample=site+'/ai-procurement-copilot/'+route(l)+'#scope-example';
  const html=['<!doctype html>','<html lang="'+lang+'">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width, initial-scale=1">','<title>'+title+' | Zion Tech Group</title>','<meta name="description" content="'+intro+'">','<link rel="canonical" href="'+base+route(l)+'">',...seo,'<link rel="alternate" hreflang="x-default" href="'+base+'">','<style>'+css.trim()+'</style>','</head>','<body>',
   '<header><p><a href="'+site+'/">Zion Tech Group</a> › <a '+hubAttrs+'>'+hub+'</a></p><h1>'+title+'</h1><p class="lead">'+heading+'</p>',
-  '<nav class="languages" aria-label="'+nav+'">'+choices.join('')+'</nav><a class="btn" id="own-demo" href="'+request+'">'+demo+'</a></header>',
+  '<nav class="languages" aria-label="'+nav+'">'+choices.join('')+'</nav><a class="btn" id="own-demo" href="'+request+'">'+demo+'</a><p><a id="free-discovery" href="'+discovery+'" hreflang="'+lang+'">'+esc(l.discovery)+'</a></p></header>',
   '<main><section aria-labelledby="onboarding-example" class="main-section"><div class="card"><h2 id="onboarding-example" tabindex="-1">'+scenario+'</h2><p>'+intro+'</p><p>'+example+'</p><ol><li>'+c1+'</li><li>'+c2+'</li><li>'+c3+'</li></ol>',
   '<p><a id="field-evidence" href="'+guide+'" hreflang="'+lang+'">'+evidence+'</a></p></div><p><a id="directory-return" href="'+network+'directory-'+l.directory+'.html" hreflang="'+lang+'">'+dir+'</a></p>',
   '<p><a id="procurement-scope-example" href="'+scopeExample+'" hreflang="'+lang+'">'+esc(l.scopeExample)+'</a></p></section>',

@@ -2,6 +2,7 @@
   "en": {
     "language": "English",
     "scopeExample": "See how to compare offers when scope is unclear",
+    "discovery": "Explore free online Discovery",
     "route": "",
     "directory": "en",
     "copy": [
@@ -25,6 +26,7 @@
   "pt-BR": {
     "language": "Português (Brasil)",
     "scopeExample": "Veja como comparar propostas quando o escopo não está claro",
+    "discovery": "Explorar o Discovery gratuito on-line",
     "route": "pt-br",
     "directory": "pt",
     "copy": [
@@ -48,6 +50,7 @@
   "es": {
     "language": "Español",
     "scopeExample": "Consulta cómo comparar ofertas cuando el alcance no está claro",
+    "discovery": "Explorar el Discovery gratuito en línea",
     "route": "es",
     "directory": "es",
     "copy": [
@@ -71,6 +74,7 @@
   "fr": {
     "language": "Français",
     "scopeExample": "Voyez comment comparer des offres lorsque le périmètre est incertain",
+    "discovery": "Explorer le Discovery gratuit en ligne",
     "route": "fr",
     "directory": "fr",
     "copy": [
@@ -94,6 +98,7 @@
   "de": {
     "language": "Deutsch",
     "scopeExample": "Beispiel: Angebote bei unklarem Leistungsumfang vergleichen",
+    "discovery": "Kostenloses Online-Discovery erkunden",
     "route": "de",
     "directory": "de",
     "copy": [
