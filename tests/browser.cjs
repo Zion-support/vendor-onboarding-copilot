@@ -56,6 +56,24 @@ function checkDispatchStatic(files){
  }
  console.log('Five native technician qualification and dispatch boundary contracts passed');
 }
+const overviewLinks=["https://ziontechgroup.com/vendor-risk-scorecard/","https://ziontechgroup.com/vendor-dpa-checker/","https://ziontechgroup.com/vendor-questionnaire-autopilot/","https://ziontechgroup.com/supplier-risk-radar/","https://ziontechgroup.com/ai-procurement-copilot/","https://ziontechgroup.com/vendor-matrix-compare/","https://zion-support.github.io/zion-app-network/","https://github.com/Zion-support/zion-app-network","https://github.com/Zion-support/vendor-onboarding-copilot","mailto:commercial@ziontechgroup.com","https://ziontechgroup.com/"];
+const overviewHeadings={"en":"Topics for manual review","pt-BR":"Pontos para revisão manual","es":"Puntos para la revisión manual","fr":"Points à examiner manuellement","de":"Punkte für die manuelle Prüfung"};
+function checkOverviewStatic(files){
+ for(const [lang,{file}] of Object.entries(discoveryContracts)){
+  const html=files[file];
+  const overview=html.split('<section class="overview">')[1].split('</details>')[0];
+  const expected=copy[lang].reviewTopics;
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  assert.equal(expected[0],overviewHeadings[lang],lang);
+  assert.ok(overview.includes('<h2 id="review-topics-title">'+esc(expected[0])+'</h2>'),lang);
+  assert.ok(overview.includes('<p id="overview-boundary">'+esc(expected[1])+'</p>'),lang);
+  assert.ok(overview.includes('<ul class="grid">'+expected.slice(2).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'),lang);
+  assert.ok(!/cut onboarding from weeks to days|800\+ AI-powered|We deploy, customize, and integrate every app|Key Capabilities/.test(overview),lang);
+  const english=overview.split('<div lang="en">')[1];
+  assert.deepEqual([...english.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),overviewLinks,lang);
+ }
+ console.log('Five localized manual-review disclosures and all eleven reference URLs preserved');
+}
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
   const origin = 'https://ziontechgroup.com';
@@ -205,6 +223,28 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),dispatch.split('#')[0]);
       console.log(lang+' '+width+'px: native technician qualification / dispatch boundary link and section focus passed');
+      await page.goBack();
+      await page.goto(onboarding);
+      await page.waitForFunction(()=>document.activeElement?.id==='onboarding-example');
+      for(const id of ['field-evidence','dispatch-qualification-link','directory-return','procurement-scope-example']){
+       await page.keyboard.press('Tab');
+       assert.equal(await page.locator(':focus').getAttribute('id'),id);
+      }
+      await page.keyboard.press('Tab');
+      const summary=page.locator('.overview summary:focus');
+      assert.equal(await summary.count(),1);
+      assert.equal(await summary.innerText(),locale.copy[12]);
+      if(lang!=='en')await page.keyboard.press('Space');
+      assert.equal(await page.locator('#review-topics-title').innerText(),locale.reviewTopics[0]);
+      assert.equal(await page.locator('#overview-boundary').innerText(),locale.reviewTopics[1]);
+      assert.deepEqual(await page.locator('#review-topics-title ~ ul li').allTextContents(),locale.reviewTopics.slice(2));
+      assert.equal(await page.locator('#overview-boundary').isVisible(),true);
+      assert.deepEqual(await page.locator('.overview div[lang="en"] a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),overviewLinks);
+      assert.equal(await page.locator('form,input,select,textarea,button,script,iframe').count(),0);
+      await page.keyboard.press('Space');
+      assert.equal(await page.locator('#overview-boundary').isVisible(),false);
+      if(lang==='en')await page.keyboard.press('Space');
+      console.log(lang+' '+width+'px: localized review topics via keyboard, no unsupported capability assertions');
       await page.close();
     }
   } finally {
@@ -215,6 +255,17 @@ const names = ['index.html','index-pt-br.html','index-es.html','index-fr.html','
 const files = Object.fromEntries(names.map(name => [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')]));
 checkDiscoveryStatic(files);
 checkDispatchStatic(files);
+checkOverviewStatic(files);
+const oldClaim=files['index.html'].replace('<p id="overview-boundary">','<p>cut onboarding from weeks to days.</p><p id="overview-boundary">');
+assert.notEqual(oldClaim,files['index.html']);
+assert.throws(()=>checkOverviewStatic({...files,'index.html':oldClaim}));
+const missingBoundary=files['index-pt-br.html'].replace(/<p id="overview-boundary">[^<]*<\/p>/,'');
+assert.notEqual(missingBoundary,files['index-pt-br.html']);
+assert.throws(()=>checkOverviewStatic({...files,'index-pt-br.html':missingBoundary}));
+const missingReference=files['index.html'].replace('<a href="https://ziontechgroup.com/vendor-risk-scorecard/">Vendor Risk Scorecard</a>','Vendor Risk Scorecard');
+assert.notEqual(missingReference,files['index.html']);
+assert.throws(()=>checkOverviewStatic({...files,'index.html':missingReference}));
+console.log('Three negative capability/disclosure mutations rejected');
 if(!process.argv.includes('--static-only')){
   const { chromium } = require('playwright');
   check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
