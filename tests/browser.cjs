@@ -57,6 +57,10 @@ function checkDispatchStatic(files){
  console.log('Five native technician qualification and dispatch boundary contracts passed');
 }
 const overviewLinks=["https://ziontechgroup.com/vendor-risk-scorecard/","https://ziontechgroup.com/vendor-dpa-checker/","https://ziontechgroup.com/vendor-questionnaire-autopilot/","https://ziontechgroup.com/supplier-risk-radar/","https://ziontechgroup.com/ai-procurement-copilot/","https://ziontechgroup.com/vendor-matrix-compare/","https://zion-support.github.io/zion-app-network/","https://github.com/Zion-support/zion-app-network","https://github.com/Zion-support/vendor-onboarding-copilot","mailto:commercial@ziontechgroup.com","https://ziontechgroup.com/"];
+const riskLabels={"en":"Fictional vendor risk example: a weighted score does not close missing evidence","pt-BR":"Exemplo fictício de risco do fornecedor: a nota ponderada não encerra evidências pendentes","es":"Ejemplo ficticio de riesgo del proveedor: la puntuación ponderada no cierra las evidencias pendientes","fr":"Exemple fictif de risque fournisseur : le score pondéré ne clôt pas les justificatifs manquants","de":"Fiktives Lieferantenrisiko: Eine gewichtete Bewertung ersetzt keine ausstehenden Nachweise"};
+const summaries={"en":"Manual review topics and English reference links","pt-BR":"Pontos de revisão manual (demais links em inglês)","es":"Puntos de revisión manual (otros enlaces en inglés)","fr":"Points à examiner manuellement (autres liens en anglais)","de":"Manuelle Prüfpunkte (weitere Links auf Englisch)"};
+const riskFor=lang=>'https://ziontechgroup.com/zion-app-network/lab/'+(lang==='pt-BR'?'pt':lang)+'/vendor-risk-scorecard.html#task-example';
+const expectedOverviewLinks=lang=>[riskFor(lang),...overviewLinks.slice(1)];
 const overviewHeadings={"en":"Topics for manual review","pt-BR":"Pontos para revisão manual","es":"Puntos para la revisión manual","fr":"Points à examiner manuellement","de":"Punkte für die manuelle Prüfung"};
 function checkOverviewStatic(files){
  for(const [lang,{file}] of Object.entries(discoveryContracts)){
@@ -70,9 +74,11 @@ function checkOverviewStatic(files){
   assert.ok(overview.includes('<ul class="grid">'+expected.slice(2).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'),lang);
   assert.ok(!/cut onboarding from weeks to days|800\+ AI-powered|We deploy, customize, and integrate every app|Key Capabilities/.test(overview),lang);
   const english=overview.split('<div lang="en">')[1];
-  assert.deepEqual([...english.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),overviewLinks,lang);
+  assert.deepEqual([...english.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(m=>m[1]),expectedOverviewLinks(lang),lang);
+  assert.ok(overview.includes('<summary>'+summaries[lang]+'</summary>'),lang);
+  assert.deepEqual([...english.matchAll(/<a id="risk-example-link" href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)].map(([,href,language,hreflang,text])=>[href,language,hreflang,text]),[[riskFor(lang),lang,lang,riskLabels[lang]]],lang);
  }
- console.log('Five localized manual-review disclosures and all eleven reference URLs preserved');
+ console.log('Five localized manual-review disclosures; native risk example and ten legacy reference URLs preserved');
 }
 async function check(files, chromium, launchOptions = {}) {
   const assert = require('node:assert/strict');
@@ -90,11 +96,13 @@ async function check(files, chromium, launchOptions = {}) {
       const dispatch=origin+'/smart-dispatch-optimizer/'+(suffix?filename(suffix):'')+'#dispatch-example';
       const scope = origin + '/ai-procurement-copilot/' + (suffix ? filename(suffix) : '') + '#scope-example';
       const onboarding = href(suffix) + '#onboarding-example';
+      const risk=riskFor(lang);
       const discovery=discoveryContracts[lang];
       const hub = origin + '/zion-app-network/home-' + dir + '.html';
       await page.route('**/*', route => {
         const u = new URL(route.request().url());
-        if (u.origin !== origin) return route.abort();
+        if (u.origin !== origin || route.request().method() !== 'GET') return route.abort();
+        if (u.href === risk.split('#')[0]) return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u.href+'"></head><main><aside id="task-example" tabindex="-1"><h2>Fictional weighted score and missing evidence fixture</h2></aside></main></html>'});
         if (u.pathname.startsWith(prefix)) {
           const name = u.pathname.slice(prefix.length) || 'index.html';
           if (files[name]) return route.fulfill({contentType:'text/html; charset=utf-8',body:files[name]});
@@ -239,12 +247,41 @@ async function check(files, chromium, launchOptions = {}) {
       assert.equal(await page.locator('#overview-boundary').innerText(),locale.reviewTopics[1]);
       assert.deepEqual(await page.locator('#review-topics-title ~ ul li').allTextContents(),locale.reviewTopics.slice(2));
       assert.equal(await page.locator('#overview-boundary').isVisible(),true);
-      assert.deepEqual(await page.locator('.overview div[lang="en"] a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),overviewLinks);
+      assert.deepEqual(await page.locator('.overview div[lang="en"] a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),expectedOverviewLinks(lang));
       assert.equal(await page.locator('form,input,select,textarea,button,script,iframe').count(),0);
       await page.keyboard.press('Space');
       assert.equal(await page.locator('#overview-boundary').isVisible(),false);
       if(lang==='en')await page.keyboard.press('Space');
       console.log(lang+' '+width+'px: localized review topics via keyboard, no unsupported capability assertions');
+      await page.goto('about:blank');
+      await page.goto(onboarding);
+      await page.waitForFunction(()=>document.activeElement?.id==='onboarding-example');
+      const before=await page.locator('[aria-labelledby="onboarding-example"]').innerText();
+      for(const id of ['field-evidence','dispatch-qualification-link','directory-return','procurement-scope-example']){
+       await page.keyboard.press('Tab');
+       assert.equal(await page.locator(':focus').getAttribute('id'),id);
+      }
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('summary:focus').count(),1);
+      if(lang!=='en')await page.keyboard.press('Space');
+      await page.keyboard.press('Tab');
+      const riskLink=page.locator('#risk-example-link:focus');
+      assert.equal(await riskLink.count(),1);
+      assert.equal(await riskLink.getAttribute('href'),risk);
+      assert.equal(await riskLink.getAttribute('lang'),lang);
+      assert.equal(await riskLink.getAttribute('hreflang'),lang);
+      assert.equal(await riskLink.innerText(),riskLabels[lang]);
+      assert.equal(await riskLink.evaluate(a=>getComputedStyle(a).outlineStyle),'solid');
+      await Promise.all([page.waitForURL(risk),page.keyboard.press('Enter')]);
+      await page.waitForFunction(()=>document.activeElement?.id==='task-example');
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),risk.split('#')[0]);
+      await page.goBack();
+      assert.equal(page.url(),onboarding);
+      assert.equal(await page.locator('[aria-labelledby="onboarding-example"]').innerText(),before);
+      assert.deepEqual(await page.locator('.overview div[lang="en"] a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),expectedOverviewLinks(lang));
+      assert.equal(await page.locator('form,input,select,textarea,button,script,iframe').count(),0);
+      console.log(lang+' '+width+'px: native risk evidence link and Back preserve onboarding boundary');
       await page.close();
     }
   } finally {
@@ -262,10 +299,12 @@ assert.throws(()=>checkOverviewStatic({...files,'index.html':oldClaim}));
 const missingBoundary=files['index-pt-br.html'].replace(/<p id="overview-boundary">[^<]*<\/p>/,'');
 assert.notEqual(missingBoundary,files['index-pt-br.html']);
 assert.throws(()=>checkOverviewStatic({...files,'index-pt-br.html':missingBoundary}));
-const missingReference=files['index.html'].replace('<a href="https://ziontechgroup.com/vendor-risk-scorecard/">Vendor Risk Scorecard</a>','Vendor Risk Scorecard');
+const missingReference=files['index.html'].replace(/<a id="risk-example-link"[^>]*>[^<]+<\/a>/,'Vendor Risk Scorecard');
 assert.notEqual(missingReference,files['index.html']);
 assert.throws(()=>checkOverviewStatic({...files,'index.html':missingReference}));
-console.log('Three negative capability/disclosure mutations rejected');
+assert.throws(()=>checkOverviewStatic({...files,'index-pt-br.html':files['index-pt-br.html'].replace(riskFor('pt-BR'),riskFor('en'))}));
+assert.throws(()=>checkOverviewStatic({...files,'index-pt-br.html':files['index-pt-br.html'].replace(riskLabels['pt-BR'],'Aprova automaticamente o fornecedor')}));
+console.log('Three prior and two new negative capability/disclosure mutations rejected');
 if(!process.argv.includes('--static-only')){
   const { chromium } = require('playwright');
   check(files,chromium).catch(e=>{console.error(e);process.exitCode=1;});
