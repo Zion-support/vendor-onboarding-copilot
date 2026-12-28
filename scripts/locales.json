@@ -31,7 +31,8 @@
       "Confirm payment-detail verification in the approved system, not here.",
       "Record the responsible approver and pending decision.",
       "Agree who tracks renewals and document expiry."
-    ]
+    ],
+    "riskLabel": "Fictional vendor risk example: a weighted score does not close missing evidence"
   },
   "pt-BR": {
     "language": "Português (Brasil)",
@@ -52,7 +53,7 @@
       "Voltar ao diretório de apps",
       "Idiomas",
       "Solicitar demonstração por e-mail",
-      "Pontos de revisão manual (links em inglês)",
+      "Pontos de revisão manual (demais links em inglês)",
       "Rede de apps",
       "Início"
     ],
@@ -65,7 +66,8 @@
       "Confirme a verificação dos dados de pagamento no sistema aprovado, não aqui.",
       "Registre a pessoa responsável pela aprovação e a decisão pendente.",
       "Combine quem vai acompanhar renovações e vencimentos de documentos."
-    ]
+    ],
+    "riskLabel": "Exemplo fictício de risco do fornecedor: a nota ponderada não encerra evidências pendentes"
   },
   "es": {
     "language": "Español",
@@ -86,7 +88,7 @@
       "Volver al directorio de apps",
       "Idiomas",
       "Solicitar una demostración por correo",
-      "Puntos de revisión manual (enlaces en inglés)",
+      "Puntos de revisión manual (otros enlaces en inglés)",
       "Red de apps",
       "Inicio"
     ],
@@ -99,7 +101,8 @@
       "Confirma la verificación de los datos de pago en el sistema autorizado, no aquí.",
       "Registra a la persona responsable de aprobar y la decisión pendiente.",
       "Acuerda quién hará el seguimiento de las renovaciones y los vencimientos de documentos."
-    ]
+    ],
+    "riskLabel": "Ejemplo ficticio de riesgo del proveedor: la puntuación ponderada no cierra las evidencias pendientes"
   },
   "fr": {
     "language": "Français",
@@ -120,7 +123,7 @@
       "Revenir à l’annuaire d’applications",
       "Langues",
       "Demander une démonstration par e-mail",
-      "Points à examiner manuellement (liens en anglais)",
+      "Points à examiner manuellement (autres liens en anglais)",
       "Réseau d’applications",
       "Accueil"
     ],
@@ -133,7 +136,8 @@
       "Vérifiez les modalités de validation des coordonnées de paiement dans le système agréé, pas ici.",
       "Consignez la personne chargée de l’approbation et la décision en attente.",
       "Convenez de la personne qui suivra les renouvellements et les échéances documentaires."
-    ]
+    ],
+    "riskLabel": "Exemple fictif de risque fournisseur : le score pondéré ne clôt pas les justificatifs manquants"
   },
   "de": {
     "language": "Deutsch",
@@ -154,7 +158,7 @@
       "Zurück zum App-Verzeichnis",
       "Sprachen",
       "Demo per E-Mail anfragen",
-      "Manuelle Prüfpunkte (Links auf Englisch)",
+      "Manuelle Prüfpunkte (weitere Links auf Englisch)",
       "App-Netzwerk",
       "Startseite"
     ],
@@ -167,6 +171,7 @@
       "Prüfen Sie die Zahlungsdaten im freigegebenen System, nicht hier.",
       "Dokumentieren Sie die freigabeberechtigte Person und die ausstehende Entscheidung.",
       "Vereinbaren Sie, wer Verlängerungen und Ablaufdaten von Unterlagen überwacht."
-    ]
+    ],
+    "riskLabel": "Fiktives Lieferantenrisiko: Eine gewichtete Bewertung ersetzt keine ausstehenden Nachweise"
   }
 }
