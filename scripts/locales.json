@@ -18,11 +18,20 @@
       "Back to the app directory",
       "Languages",
       "Request a demo by email",
-      "Original product overview (English)",
+      "Manual review topics and English reference links",
       "App Network",
       "Home"
     ],
-    "dispatchExample": "See why proximity does not prove technician qualification or authorize dispatch"
+    "dispatchExample": "See why proximity does not prove technician qualification or authorize dispatch",
+    "reviewTopics": [
+      "Topics for manual review",
+      "This page is a fictional, read-only checklist, not an onboarding portal. It does not collect documents or bank details, verify tax forms or compliance, run sanctions checks, route approvals or send alerts. No onboarding-time reduction or live integration is established by this page.",
+      "Define which documents and tax forms are required.",
+      "Identify who is authorized to review compliance evidence.",
+      "Confirm payment-detail verification in the approved system, not here.",
+      "Record the responsible approver and pending decision.",
+      "Agree who tracks renewals and document expiry."
+    ]
   },
   "pt-BR": {
     "language": "Português (Brasil)",
@@ -43,11 +52,20 @@
       "Voltar ao diretório de apps",
       "Idiomas",
       "Solicitar demonstração por e-mail",
-      "Apresentação original do produto (em inglês)",
+      "Pontos de revisão manual (links em inglês)",
       "Rede de apps",
       "Início"
     ],
-    "dispatchExample": "Veja por que a proximidade não comprova a qualificação do técnico nem autoriza a mobilização"
+    "dispatchExample": "Veja por que a proximidade não comprova a qualificação do técnico nem autoriza a mobilização",
+    "reviewTopics": [
+      "Pontos para revisão manual",
+      "Esta página é um checklist fictício de consulta, não um portal de cadastro. Ela não coleta documentos ou dados bancários, valida formulários fiscais ou conformidade, consulta listas de sanções, encaminha aprovações ou envia alertas. A página não comprova redução do prazo de cadastro nem integração ativa.",
+      "Defina os documentos e formulários fiscais exigidos.",
+      "Identifique quem está autorizado a revisar as evidências de conformidade.",
+      "Confirme a verificação dos dados de pagamento no sistema aprovado, não aqui.",
+      "Registre a pessoa responsável pela aprovação e a decisão pendente.",
+      "Combine quem vai acompanhar renovações e vencimentos de documentos."
+    ]
   },
   "es": {
     "language": "Español",
@@ -68,11 +86,20 @@
       "Volver al directorio de apps",
       "Idiomas",
       "Solicitar una demostración por correo",
-      "Presentación original del producto (en inglés)",
+      "Puntos de revisión manual (enlaces en inglés)",
       "Red de apps",
       "Inicio"
     ],
-    "dispatchExample": "Consulta por qué la proximidad no demuestra la cualificación del técnico ni autoriza su movilización"
+    "dispatchExample": "Consulta por qué la proximidad no demuestra la cualificación del técnico ni autoriza su movilización",
+    "reviewTopics": [
+      "Puntos para la revisión manual",
+      "Esta página es una lista ficticia de consulta, no un portal de alta. No recopila documentos ni datos bancarios, valida formularios fiscales o cumplimiento, consulta listas de sanciones, deriva aprobaciones ni envía alertas. La página no demuestra una reducción del plazo de alta ni una integración activa.",
+      "Define qué documentos y formularios fiscales se requieren.",
+      "Identifica quién está autorizado a revisar las evidencias de cumplimiento.",
+      "Confirma la verificación de los datos de pago en el sistema autorizado, no aquí.",
+      "Registra a la persona responsable de aprobar y la decisión pendiente.",
+      "Acuerda quién hará el seguimiento de las renovaciones y los vencimientos de documentos."
+    ]
   },
   "fr": {
     "language": "Français",
@@ -93,11 +120,20 @@
       "Revenir à l’annuaire d’applications",
       "Langues",
       "Demander une démonstration par e-mail",
-      "Présentation d’origine du produit (en anglais)",
+      "Points à examiner manuellement (liens en anglais)",
       "Réseau d’applications",
       "Accueil"
     ],
-    "dispatchExample": "Voyez pourquoi la proximité ne prouve pas la qualification du technicien et n’autorise pas son déplacement"
+    "dispatchExample": "Voyez pourquoi la proximité ne prouve pas la qualification du technicien et n’autorise pas son déplacement",
+    "reviewTopics": [
+      "Points à examiner manuellement",
+      "Cette page est une liste fictive de consultation, et non un portail d’intégration. Elle ne collecte ni documents ni coordonnées bancaires, ne valide ni formulaires fiscaux ni conformité, ne consulte aucune liste de sanctions, n’achemine aucune approbation et n’envoie aucune alerte. Elle ne démontre ni réduction du délai d’intégration ni intégration active.",
+      "Définissez les documents et formulaires fiscaux requis.",
+      "Identifiez la personne autorisée à examiner les justificatifs de conformité.",
+      "Vérifiez les modalités de validation des coordonnées de paiement dans le système agréé, pas ici.",
+      "Consignez la personne chargée de l’approbation et la décision en attente.",
+      "Convenez de la personne qui suivra les renouvellements et les échéances documentaires."
+    ]
   },
   "de": {
     "language": "Deutsch",
@@ -118,10 +154,19 @@
       "Zurück zum App-Verzeichnis",
       "Sprachen",
       "Demo per E-Mail anfragen",
-      "Ursprüngliche Produktübersicht (auf Englisch)",
+      "Manuelle Prüfpunkte (Links auf Englisch)",
       "App-Netzwerk",
       "Startseite"
     ],
-    "dispatchExample": "Lesen Sie, warum Nähe keine Technikerqualifikation belegt und keine Entsendung genehmigt"
+    "dispatchExample": "Lesen Sie, warum Nähe keine Technikerqualifikation belegt und keine Entsendung genehmigt",
+    "reviewTopics": [
+      "Punkte für die manuelle Prüfung",
+      "Diese Seite ist eine fiktive Checkliste zur Ansicht, kein Portal zur Lieferantenaufnahme. Sie erfasst weder Unterlagen noch Bankdaten, prüft keine Steuerformulare oder Compliance, gleicht keine Sanktionslisten ab, leitet keine Freigaben weiter und versendet keine Benachrichtigungen. Sie belegt weder eine kürzere Aufnahmezeit noch eine aktive Integration.",
+      "Legen Sie fest, welche Unterlagen und Steuerformulare erforderlich sind.",
+      "Klären Sie, wer die Compliance-Nachweise prüfen darf.",
+      "Prüfen Sie die Zahlungsdaten im freigegebenen System, nicht hier.",
+      "Dokumentieren Sie die freigabeberechtigte Person und die ausstehende Entscheidung.",
+      "Vereinbaren Sie, wer Verlängerungen und Ablaufdaten von Unterlagen überwacht."
+    ]
   }
 }
