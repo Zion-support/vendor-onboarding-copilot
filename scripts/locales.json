@@ -32,7 +32,9 @@
       "Record the responsible approver and pending decision.",
       "Agree who tracks renewals and document expiry."
     ],
-    "riskLabel": "Fictional vendor risk example: a weighted score does not close missing evidence"
+    "riskLabel": "Fictional vendor risk example: a weighted score does not close missing evidence",
+    "expiryExample": "Separate fictional expiry example: the required technician certificate is documented as valid through 10 January, but the proposed visit is on 12 January. Keep qualification for that visit pending; the earlier record and city coverage do not prove qualification on the visit date. Ask the authorized reviewer to verify a current certificate covering the planned window and record the decision in the approved system. Even verified qualification does not replace site access, written scope and price acceptance, the matching purchase order or Zion’s separate written release. Do not reserve or dispatch anyone here.",
+    "visitChecklist": "Review the separate visit authorization checklist"
   },
   "pt-BR": {
     "language": "Português (Brasil)",
@@ -67,7 +69,9 @@
       "Registre a pessoa responsável pela aprovação e a decisão pendente.",
       "Combine quem vai acompanhar renovações e vencimentos de documentos."
     ],
-    "riskLabel": "Exemplo fictício de risco do fornecedor: a nota ponderada não encerra evidências pendentes"
+    "riskLabel": "Exemplo fictício de risco do fornecedor: a nota ponderada não encerra evidências pendentes",
+    "expiryExample": "Exemplo fictício separado de validade: o certificado exigido do técnico está documentado como válido até 10 de janeiro, mas a visita proposta é em 12 de janeiro. Mantenha a qualificação para essa visita pendente; o registro anterior e a cobertura da cidade não comprovam qualificação na data da visita. Peça ao responsável autorizado que confira no sistema aprovado um certificado vigente para a janela planejada e registre a decisão. Mesmo a qualificação verificada não substitui o acesso ao local, o aceite do escopo e preço por escrito, o pedido de compra correspondente nem a liberação separada da Zion por escrito. Não reserve nem mobilize ninguém aqui.",
+    "visitChecklist": "Revise o checklist separado de autorização da visita"
   },
   "es": {
     "language": "Español",
@@ -102,7 +106,9 @@
       "Registra a la persona responsable de aprobar y la decisión pendiente.",
       "Acuerda quién hará el seguimiento de las renovaciones y los vencimientos de documentos."
     ],
-    "riskLabel": "Ejemplo ficticio de riesgo del proveedor: la puntuación ponderada no cierra las evidencias pendientes"
+    "riskLabel": "Ejemplo ficticio de riesgo del proveedor: la puntuación ponderada no cierra las evidencias pendientes",
+    "expiryExample": "Ejemplo ficticio independiente de vigencia: el certificado exigido al técnico está documentado como válido hasta el 10 de enero, pero la visita propuesta es el 12 de enero. Mantén pendiente la cualificación para esa visita; el registro anterior y la cobertura de la ciudad no acreditan la cualificación en la fecha de la visita. Pide a la persona autorizada que verifique un certificado vigente para la franja prevista y registre su decisión en el sistema autorizado. Incluso una cualificación verificada no sustituye el acceso al sitio, la aceptación escrita del alcance y precio, el pedido de compra correspondiente ni la autorización separada de Zion por escrito. No reserves ni movilices a nadie aquí.",
+    "visitChecklist": "Revisa la lista independiente de autorización de la visita"
   },
   "fr": {
     "language": "Français",
@@ -137,7 +143,9 @@
       "Consignez la personne chargée de l’approbation et la décision en attente.",
       "Convenez de la personne qui suivra les renouvellements et les échéances documentaires."
     ],
-    "riskLabel": "Exemple fictif de risque fournisseur : le score pondéré ne clôt pas les justificatifs manquants"
+    "riskLabel": "Exemple fictif de risque fournisseur : le score pondéré ne clôt pas les justificatifs manquants",
+    "expiryExample": "Exemple fictif distinct de validité : le certificat exigé du technicien est documenté comme valable jusqu’au 10 janvier, mais l’intervention proposée est le 12 janvier. Laissez la qualification pour cette intervention en attente ; le justificatif antérieur et la couverture de la ville ne prouvent pas la qualification à la date prévue. Demandez à la personne habilitée de vérifier un certificat valable pour le créneau prévu et de consigner sa décision dans le système agréé. Même une qualification vérifiée ne remplace pas l’accès au site, l’accord écrit sur le périmètre et le prix, le bon de commande correspondant ni l’autorisation écrite distincte de Zion. Ne réservez et ne mobilisez personne ici.",
+    "visitChecklist": "Consulter la liste distincte d’autorisation de l’intervention"
   },
   "de": {
     "language": "Deutsch",
@@ -172,6 +180,8 @@
       "Dokumentieren Sie die freigabeberechtigte Person und die ausstehende Entscheidung.",
       "Vereinbaren Sie, wer Verlängerungen und Ablaufdaten von Unterlagen überwacht."
     ],
-    "riskLabel": "Fiktives Lieferantenrisiko: Eine gewichtete Bewertung ersetzt keine ausstehenden Nachweise"
+    "riskLabel": "Fiktives Lieferantenrisiko: Eine gewichtete Bewertung ersetzt keine ausstehenden Nachweise",
+    "expiryExample": "Separates fiktives Beispiel zur Gültigkeit: Das erforderliche Zertifikat der Fachkraft ist bis zum 10. Januar als gültig dokumentiert; der vorgeschlagene Einsatz findet jedoch am 12. Januar statt. Lassen Sie die Qualifikation für diesen Einsatz offen. Der frühere Nachweis und die Abdeckung der Stadt belegen keine Qualifikation am Einsatztag. Bitten Sie die befugte Person, ein für das geplante Zeitfenster gültiges Zertifikat zu prüfen und die Entscheidung im freigegebenen System zu dokumentieren. Auch eine nachgewiesene Qualifikation ersetzt weder Standortzugang noch die schriftliche Zustimmung zu Umfang und Preis, die passende Bestellung oder die separate schriftliche Freigabe von Zion. Buchen oder entsenden Sie hier niemanden.",
+    "visitChecklist": "Separate Checkliste zur Einsatzfreigabe ansehen"
   }
 }
