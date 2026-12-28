@@ -27,7 +27,7 @@ for(const [lang,l] of Object.entries(data)){
   '<main><section aria-labelledby="onboarding-example" class="main-section"><div class="card"><h2 id="onboarding-example" tabindex="-1">'+scenario+'</h2><p>'+intro+'</p><p>'+example+'</p><ol><li>'+c1+'</li><li>'+c2+'</li><li>'+c3+'</li></ol>',
   '<p><a id="field-evidence" href="'+guide+'" hreflang="'+lang+'">'+evidence+'</a></p><p><a id="dispatch-qualification-link" href="'+dispatchExample+'" hreflang="'+lang+'">'+esc(l.dispatchExample)+'</a></p></div><p><a id="directory-return" href="'+network+'directory-'+l.directory+'.html" hreflang="'+lang+'">'+dir+'</a></p>',
   '<p><a id="procurement-scope-example" href="'+scopeExample+'" hreflang="'+lang+'">'+esc(l.scopeExample)+'</a></p></section>',
-  '<section class="overview"><details'+(en?' open':'')+'><summary>'+overview+'</summary><div lang="en">'+legacy+'</div></details></section></main>',
+  '<section class="overview"><details'+(en?' open':'')+'><summary>'+overview+'</summary><section class="card" aria-labelledby="review-topics-title"><h2 id="review-topics-title">'+esc(l.reviewTopics[0])+'</h2><p id="overview-boundary">'+esc(l.reviewTopics[1])+'</p><ul class="grid">'+l.reviewTopics.slice(2).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section><div lang="en">'+legacy+'</div></details></section></main>',
   '<footer>© 2026 Zion Tech Group · <a href="'+site+'/">'+home+'</a></footer>','</body>','</html>',''].join('\n');
  const file=new URL('../'+(route(l)||'index.html'),import.meta.url);
  if(process.argv.includes('--check')){
